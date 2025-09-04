@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>몽환적인 타로카드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- '고운 돋움' 폰트 추가 (동글동글하고 얇은 한글 폰트) -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Gowun Dodum', sans-serif;
+            background: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #E0BBE4;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* 몽환적인 배경 효과 컨테이너 */
+        .background-effect-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: #000;
+            background-image:
+                /* 은은한 안개 구름 효과 */
+                radial-gradient(circle at 10% 20%, rgba(75,0,130,0.2) 0%, transparent 60%),
+                radial-gradient(circle at 90% 80%, rgba(128,0,128,0.3) 0%, transparent 55%),
+                radial-gradient(circle at 40% 60%, rgba(72,61,139,0.4) 0%, transparent 70%);
+            background-size: 150% 150%, 120% 120%, 180% 180%;
+            background-repeat: no-repeat;
+            animation: move-clouds 60s infinite alternate;
+        }
+
+        /* 수많은 별들 */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* 별 외부 광선 효과 추가 */
+            filter: drop-shadow(0 0 6px rgba(224, 190, 228, 0.7));
+            animation: twinkle 2s infinite alternate;
+        }
+        
+        /* 별들의 무작위 위치와 크기를 정의하는 CSS box-shadow */
+        .stars:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 3px;
+            border-radius: 50%;
+            background: #fff;
+            box-shadow: 
+                -100vw -50vh 1px 1px #fff, 100vw 50vh 1px 1px #fff,
+                -80vw 20vh 1px 1px #fff, 80vw -20vh 1px 1px #fff,
+                50vw 80vh 1px 1px #fff, -50vw -80vh 1px 1px #fff,
+                -20vw 90vh 1px 1px #fff, 20vw -90vh 1px 1px #fff,
+                -60vw -30vh 1px 1px #fff, 60vw 30vh 1px 1px #fff,
+                /* 더 많은 별 추가 */
+                10vw 40vh 1px 1px #fff, -10vw -40vh 1px 1px #fff,
+                45vw -10vh 1px 1px #fff, -45vw 10vh 1px 1px #fff,
+                90vw -60vh 1px 1px #fff, -90vw 60vh 1px 1px #fff,
+                -30vw 70vh 1px 1px #fff, 30vw -70vh 1px 1px #fff,
+                -75vw 15vh 1px 1px #fff, 75vw -15vh 1px 1px #fff,
+                5vw -85vh 1px 1px #fff, -5vw 85vh 1px 1px #fff,
+                -35vw -55vh 1px 1px #fff, 35vw 55vh 1px 1px #fff,
+                80vw 35vh 1px 1px #fff, -80vw -35vh 1px 1px #fff,
+                -25vw 50vh 1px 1px #fff, 25vw -50vh 1px 1px #fff,
+                -95vw 5vh 1px 1px #fff, 95vw -5vh 1px 1px #fff,
+                -15vw -95vh 1px 1px #fff, 15vw 95vh 1px 1px #fff,
+                70vw -25vh 1px 1px #fff, -70vw 25vh 1px 1px #fff,
+                -40vw 80vh 1px 1px #fff, 40vw -80vh 1px 1px #fff,
+                65vw 65vh 1px 1px #fff, -65vw -65vh 1px 1px #fff,
+                55vw -40vh 1px 1px #fff, -55vw 40vh 1px 1px #fff,
+                -50vw 100vh 1px 1px #fff, 50vw -100vh 1px 1px #fff;
+            /* 별 이동 속도 증가 */
+            animation: move-stars 30s linear infinite;
+        }
+
+        /* 안개 구름 애니메이션 키프레임 */
+        @keyframes move-clouds {
+            0% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+            100% { background-position: 100% 100%, 0% 0%, 50% 50%; }
+        }
+
+        /* 별 애니메이션 키프레임 (느리게 아래로 이동) */
+        @keyframes move-stars {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(100vh); }
+        }
+
+        /* 별들이 깜박이는 효과 */
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* 폰트 크기 및 두께 조정 */
+        .text-h1 {
+            font-size: calc(4.5rem - 5px);
+            font-weight: normal;
+            text-shadow: 0 0 2px #E0BBE4;
+        }
+        @media (min-width: 768px) {
+            .text-h1-md {
+                font-size: calc(6rem - 5px);
+            }
+        }
+        .text-h2 {
+            font-size: calc(1.875rem - 5px);
+            font-weight: normal;
+            text-shadow: 0 0 2px #E0BBE4;
+        }
+        @media (min-width: 768px) {
+            .text-h2-md {
+                font-size: calc(3rem - 5px);
+            }
+        }
+        .title-animation {
+            animation: fadeInAndUp 2s ease-out;
+        }
+        @keyframes fadeInAndUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .screen-container {
+            width: 100%;
+            height: 100%;
+            max-width: 1920px;
+            max-height: 1080px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            padding: 1rem;
+            box-sizing: border-box;
+            background: none;
+            border-radius: 15px;
+            z-index: 2;
+        }
+        .main-button {
+            background: linear-gradient(to right, #8A2BE2, #A020F0);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 9999px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+        }
+        .main-button:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            background: linear-gradient(to right, #9932CC, #BA55D3);
+        }
+        /* 카드 크기 축소 */
+        .flip-card {
+            background-color: transparent;
+            width: 90px; /* 데스크톱 카드 크기 축소 */
+            height: 135px; /* 데스크톱 카드 크기 축소 */
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.2s ease-in-out;
+            animation: pulse 2s infinite alternate;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            background-size: cover;
+            background-position: center;
+        }
+        .flip-card-front {
+            background-image: url('https://i.pinimg.com/1200x/13/94/a6/1394a6b253c4befbeb350608fc42a7c2.jpg');
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.02); }
+        }
+        .result-box {
+            width: 250px;
+            height: 400px;
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.7);
+            transition: transform 0.3s ease-in-out;
+            transform: scale(1);
+        }
+        .result-box:hover {
+            transform: scale(1.02);
+        }
+        .card-text-overlay {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: #E0BBE4;
+            text-align: center;
+            font-size: 1rem;
+            line-height: 1.4;
+            text-shadow: 0 0 2px #E0BBE4;
+        }
+        .card-text-overlay p {
+            margin: 0;
+        }
+        .loading-text {
+            color: #E0BBE4;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+            text-shadow: 0 0 2px #E0BBE4;
+        }
+        .loading-dot {
+            animation: blink 1.5s infinite;
+        }
+        .loading-dot:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        .loading-dot:nth-child(3) {
+            animation-delay: 1s;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+        /* Mobile adjustments */
+        @media (max-width: 768px) {
+            /* 모바일에서도 카드 크기 축소 */
+            .flip-card {
+                width: 60px;
+                height: 90px;
+            }
+            .main-button {
+                padding: 0.8rem 2rem;
+                font-size: 1.2rem;
+            }
+            .text-3xl {
+                font-size: 2rem;
+            }
+            .text-xl {
+                font-size: 1.2rem;
+            }
+            .result-box {
+                width: 180px;
+                height: 280px;
+                box-shadow: 0 5px 15px rgba(138, 43, 226, 0.5);
+            }
+            .card-text-overlay {
+                font-size: 0.8rem;
+                padding: 0.5rem 0.8rem;
+            }
+        }
+        
+        /* 화면 전환 애니메이션용 CSS */
+        .fade-out {
+            opacity: 0;
+            /* 애니메이션 시간을 0.5초로 줄여 더 빠르게 변경 */
+            transition: opacity 0.5s ease-out;
+        }
+        .fade-in {
+            opacity: 1;
+            /* 애니메이션 시간을 0.5초로 줄여 더 빠르게 변경 */
+            transition: opacity 0.5s ease-in;
+        }
+
+        /* 새로운 애니메이션: 위에서 아래로 내려오는 효과 */
+        @keyframes floatInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-200px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .float-in-down-animation {
+            opacity: 0;
+            animation: floatInDown 0.5s ease-out forwards;
+        }
+        /* 해석글 상자의 지연 애니메이션 */
+        .interpretation-animation {
+            animation-delay: 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- 배경 효과 컨테이너 -->
+    <div class="background-effect-container"></div>
+    <div class="stars"></div>
+
+    <div id="app" class="screen-container">
+        <!-- 첫 번째 화면 -->
+        <div id="screen1" class="current-screen flex flex-col items-center justify-center space-y-8 fade-in">
+            <!-- 텍스트를 div로 감싸고 flex-col을 적용하여 세로로 나열 -->
+            <div class="flex flex-col items-center justify-center mb-10 text-h1 md:text-h1-md font-normal drop-shadow-lg title-animation" style="text-shadow: 0 0 20px rgba(224, 190, 228, 0.8);">
+                <div class="flex items-center">
+                    <span class="text-6xl mr-4">🔮</span>
+                    <span>타로의</span>
+                </div>
+                <span>세계로!</span>
+            </div>
+            <button id="startButton" class="main-button animate-bounce">타로 점 보러가기!</button>
+        </div>
+
+        <!-- 두 번째 화면 -->
+        <div id="screen2" class="hidden flex-col items-center justify-center w-full px-4">
+            <h2 class="text-h2 md:text-h2-md font-normal mb-8 drop-shadow-md">22장 중 한장을 고르시오.</h2>
+            <!-- 카드 간격을 넓게 유지하기 위해 gap-6로 유지 -->
+            <div id="cardContainer" class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-7 xl:grid-cols-8 gap-6 p-4 md:p-8 w-full max-w-5xl overflow-auto">
+                <!-- 카드 버튼들이 여기에 동적으로 생성됩니다 -->
+            </div>
+        </div>
+
+        <!-- 세 번째 화면 -->
+        <div id="screen3" class="hidden flex-col items-center justify-center p-4">
+            <h2 class="text-h2 md:text-h2-md font-normal mb-8 drop-shadow-md">당신의 카드 결과는...</h2>
+            <div id="resultBox" class="result-box rounded-lg mb-8">
+                <!-- 결과 카드 이미지 및 텍스트가 여기에 동적으로 출력됩니다 -->
+                <div class="card-text-overlay">
+                    <p class="font-normal text-lg md:text-xl text-purple-200" id="cardResultTitle"></p>
+                    <p class="text-md md:text-lg text-purple-100" id="cardResultMeaning"></p>
+                </div>
+            </div>
+            <!-- 카드 해석 추가 -->
+            <div id="cardInterpretationBox" class="text-center w-full max-w-sm mt-4 p-4 rounded-lg bg-black bg-opacity-40 backdrop-filter backdrop-blur-sm shadow-xl text-white">
+                <p id="cardInterpretation" class="text-md md:text-lg leading-relaxed text-purple-100"></p>
+            </div>
+            <button id="restartButtonFinal" class="main-button mt-8">다시 시작하기</button>
+        </div>
+    </div>
+
+    <script>
+        const screens = {
+            screen1: document.getElementById('screen1'),
+            screen2: document.getElementById('screen2'),
+            screen3: document.getElementById('screen3'),
+        };
+        const startButton = document.getElementById('startButton');
+        const cardContainer = document.getElementById('cardContainer');
+        const resultBox = document.getElementById('resultBox');
+        const restartButtonFinal = document.getElementById('restartButtonFinal');
+        const cardInterpretationBox = document.getElementById('cardInterpretationBox');
+        
+        // 결과 텍스트를 위한 DOM 요소
+        const cardResultTitle = document.getElementById('cardResultTitle');
+        const cardResultMeaning = document.getElementById('cardResultMeaning');
+        const cardInterpretation = document.getElementById('cardInterpretation');
+
+        // 타로 카드 데이터 (요청하신 22장의 결과와 이미지 URL)
+        const tarotCards = [
+            { id: "0", name: "The Fool", meaning: "모험, 무지(無知)", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTAg/MDAxNzU1MjQ3MzE4MzEx._wNmfKU4pM5jZBrfhMd6LahSyKR_Lap0RVdiCA6J1_og.DXf8LUxbFrf5vyBhghludW8Y0KItd2LcDfFs-ievzx0g.PNG/The_Fool.png?type=w3840", interpretation: "미래는 불확실하고, 한 치 앞도 어떻게 될지 모르겠지만, 그래도 \"어떻게든 될 것\"이라고 낙관적으로 보입니다." },
+            { id: "I", name: "The Magician", meaning: "창조, 수완", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjI4/MDAxNzU1MjQ3MzE3MzE2.5_90jTE9Oyy53SQVFLeFUxRjuqheLsl1S_vyPj9mU8Ig.se4aZm6Sgg4dl1HyhvtP0SNDCYiyhZ3XfUcGPL5bEA0g.PNG/The_Magician.png?type=w3840", interpretation: "자발적으로 생각하고 행동을 취할 수 있습니다. 그것은 꿈을 이루는 것이나 사람에게 인정받게 되는 것입니다." },
+            { id: "II", name: "The High Priestess", meaning: "지식, 총명", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTA0/MDAxNzU1MjQ3MzE4Mjg5.M7rOBlxlfH0mauKZlTGJdkza-28FJ7cTezKnwmDG1xAg.CrcOUvsU63EZ945iJ9nlbJ_C8duG19HEkhdlYl_2Dkcg.PNG/The_High_Priestess.png?type=w3840", interpretation: "고풍적인 플라돈의 생각, 근면한 자세가 당신에게 도움이 될 것입니다. 마음의 섬세함과 한결같음을 나타낼 수도 있습니다." },
+            { id: "III", name: "The Empress", meaning: "풍양, 모성", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfNjkg/MDAxNzU1MjQ3MzE3OTEz.jcb24DauvL_03GKuroa-heFkKm8_crJvyOeol7E_iTMg.5Mek9ViP5FR4itAUuneZo9_aniRE1NOCs2S37-w-27Eg.PNG/The_Empress.png?type=w3840", interpretation: "물질적인 보상이나 성공뿐만 아니라 사랑과 여유와 같은 형태가 없는 것까지도 얻을 수 있을 것입니다." },
+            { id: "IV", name: "The Emperor", meaning: "책임, 부성(父性)", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTAg/MDAxNzU1MjQ3MzE3ODMy.RX5YHQwmKdeWa5yUmbMzu3vI5lf82Of43PS8vxw0lJ8g.xvvlgFMmZQapEmRa5xxsK_ayxjgUTECufCAnDR9maicg.PNG/The_Emperor.png?type=w3840", interpretation: "확실한 실력과 경험, 자신감과 인품을 인정받아 사람들로부터 신뢰를 얻을 수 있을 것입니다." },
+            { id: "V", name: "The Hierophant", meaning: "가르침, 관대함", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTc2/MDAxNzU1MjQ3MzE4Mjg3.EY_eH28MISd50Gzmr0Nzzb5CmisCTxMLJLD-RVsMl4Yg.FKuTbUJctQCe9tKoCSKVSZLN9ZJaiF-0IOGUH9j9cp8g.PNG/The_Hierophant.png?type=w3840", interpretation: "타인을 존중하고, 신뢰를 쌓는데 사람과의 인연이 깊어질 것입니다. 영적인 성장도 의미합니다." },
+            { id: "VI", name: "The Lovers", meaning: "연애, 쾌락", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjU3/MDAxNzU1MjQ3MzE4Mjk2.txt2MllgxvgUMoOo-hfnQW4Xq-jPq5fgea8x485STLQg.wIqFS9fIBSTIS_5brZaJs2ErXzGs09Rw_bAkTIkWDSIg.PNG/The_Lovers.png?type=w3840", interpretation: "좋은 관계와 커뮤니티의 일체감을 맛볼 수 있는 편안한 환경에 있을 수 있다는 것을 의미합니다." },
+            { id: "VII", name: "The Chariot", meaning: "전진, 승리", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjUx/MDAxNzU1MjQ3MzE3MjUy.k0E-y52nWuUJ_V7-UmPi-sdc5Hs-uMpZVHiy00JTuiMg.Xc0q2KXuVH1hWZ_d2y34HE1RC2BwL4IeWCZEwlyv2U8g.PNG/The_Chariot.png?type=w3840", interpretation: "공격적이고 의욕적이고, 신속하게 상황을 전개해 나갈 것입니다. 강력하게 진행되고 승리와 성공을 쟁취합니다." },
+            { id: "VIII", name: "Strength", meaning: "힘, 용기", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjE5/MDAxNzU1MjQ3MzE3MDc5.TF3EO7EAjzwpsth1wwyfU-zkeuQvZtxz9O4RW4DdRCcg.FgWfdloM3x0_brOolbh6Ro9iMBL3fDSq-9KpfgkRy_Ug.PNG/Strength.png?type=w966", interpretation: "사랑과 정성, 배려, 인내와 같은 영성의 힘이 어려움을 극복할 수 있도록 힘이 될 것입니다." },
+            { id: "IX", name: "The Hermit", meaning: "탐색, 사려깊음", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjYz/MDAxNzU1MjQ3MzE2Nzg0.gyd0jELIeEDtXw44bBFcHR8NMgTInFmta05P_u1vyIAg.7GeMP9TqJeRY7hypFaEiXA1craKy_LsT0hOmsQBKk2Qg.PNG/The_Hermit.png?type=w3840", interpretation: "사람에 의존하지 않고 신념을 가지고 일에 직면하면서 금욕적인 마음으로 길을 개척하게 할 것입니다." },
+            { id: "X", name: "Wheel of Fortune", meaning: "기회, 일시적인 행운", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjI4/MDAxNzU1MjQ3MzE2ODM1.52dHhwZXqY2gKh0ftvC3cKiY_M68qQX5c4SmTw-YcAUg.1UikbjS1N0ae1AfKyGyfR8qbUWFRBxVwxOl1-uP73kAg.PNG/Wheel_of_Fortune.png?type=w3840", interpretation: "기회가 도래하며 일이 척척 진행될 예감되지만 어딘지 모르게 기다리는 것만으로는 안됩니다. 위협을 무릅쓰는 행동력이 필요합니다." },
+            { id: "XI", name: "Justice", meaning: "균형, 정당함", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfNjIg/MDAxNzU1MjQ3MzE2Nzc5.kWVBUg9xxGbcwY62IBe_ZDnFyea-s-pRkQgTD-h-SMgg.hhQuky3EMpW0Ke5h0Rr8r8LeTvR9qXS8OGuLNJ5JaSYg.PNG/Justice.png?type=w966", interpretation: "정직한 공정한 정신으로 올바른 판단을 합시다. 정당한 보상이나 평가를 얻고, 제공할 수 있습니다." },
+            { id: "XII", name: "The Hanged Man", meaning: "자기희생, 인내", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfNjcg/MDAxNzU1MjQ3MzE2Nzkz.zWtQUJEGDRNP-D-QoX6AulW2anPcLxc5KfBZtAonB7cg.s5p7sQK7bd138992qeMC22IVjKPeUIvLVl_Nit1o1gYg.PNG/The_Hanged_Man.png?type=w3840", interpretation: "어찌할 도리가 없는 상황이기에 생각이 선명해지고 냉정과 깨달음을 얻을 수 있는 것을 의미합니다." },
+            { id: "XIII", name: "Death", meaning: "격변, 이별", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfOSAg/MDAxNzU1MjQ3MzE2ODQ3.7P2uw0t-qHz5eIu-U767kWEzB8T-rtdq_GgBmCKO5Bsg.UwBCQw46klB89XD_7k0tLiaKP9RUch4L04GRDihEddYg.PNG/Death.png?type=w966", interpretation: "슬픔과 낙담 맛볼 수 없지만, 무언가의 끝은 새로운 시작의 씨앗이기도 합니다." },
+            { id: "XIV", name: "Temperance", meaning: "조화, 견실", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjk2/MDAxNzU1MjQ3MzE3MTY1.0lJh92ZKSZRCGagS22KkZCrOcU3Bz2B6ROnO6moHlYgg.FkOdaN4k7dB1QBYzN1JIC9MQF99CKm7Ns-dvJcp3i_gg.PNG/Temperance.png?type=w3840", interpretation: "건전하고 안정적인 정신, 균형 잡힌 대응 양호한 건강 상태를 의미합니다. 중용을 지키면 좋을 것입니다." },
+            { id: "XV", name: "The Devil", meaning: "사심, 속박, 타락", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTU4/MDAxNzU1MjQ3MzE3Nzk0.mSR2FQRHouv3pvMHhNAqdSYPAQ79tbmSoGaP6_ZJx1Ag.pbloprxfO1_ztOn_tBeqUKWFTWcayGv49JTZEFFFuIIg.PNG/The_Devil.png?type=w3840", interpretation: "악마는 외부에서는 존재하지 않습니다. 더러운 욕망, 쾌락을 추구하며 절제 없는 느슨한 마음 그것이야말로 악마입니다." },
+            { id: "XVI", name: "The Tower", meaning: "파괴, 파멸", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjY2/MDAxNzU1MjQ3MzE3NTcx.KOBtNnVrzvusJ01FYiPiIsC8VshFUJ5-LlVXOerF70Yg.5YBsmhhmJRKqNwxgV_1YwPUCnxmWRShMFxvh9SaNks0g.PNG/The_Tower.png?type=w3840", interpretation: "당신은 혼란이 있으며, 잃을 것도 크겠지만, 인생에 변화가 가장 많은 해입니다. 절망해 버릴지도 모르지만, 새로운 길로 전진하는 계기가 될 수도 있습니다." },
+            { id: "XVII", name: "The Star", meaning: "희망, 동경", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjU5/MDAxNzU1MjQ3MzE3Mzgy.vGynutTQXQe5kSs5C3xO_lJ2NMMCzkW52EapdxJIgJMg.uGSQYybCqB5iokLssmyPmWN6vw7X55-8FOLuC5_0BE4g.PNG/The_Star.png?type=w3840", interpretation: "이상과 목표를 향해 올바른 길을 걸을 수 있습니다. 운명의 사람을 만나거나 재능이 생길 가능성도 있을 겁니다." },
+            { id: "XVIII", name: "The Moon", meaning: "불안, 애매함, 혼돈", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjE4/MDAxNzU1MjQ3MzE3MzA3.t0vk6M73Yb6IHKyM_ap0eexOJH4Za_bFFtWaqU6TqPsg.MoOsbkupoO-SNuHdNZruMQSUtTBUiE3-Tad0iHs7_6Ug.PNG/The_Moon.png?type=w3840", interpretation: "막연한 불안을 의미합니다. 지금은 섣불리 움직이지 않는 것이 좋습니다." },
+            { id: "XIX", name: "The Sun", meaning: "밝은 미래, 만족", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMjMg/MDAxNzU1MjQ3MzE3NzQy.JPdDthdIDZ0JljVAudmAZ_0_ZJifcaKPgtCAdATv8gMg.Drpqni8R9eMXtrLh9tyZOdODpFft3lY7kIa26SF0Vogg.PNG/The_Sun.png?type=w3840", interpretation: "자신의 열정이 향하는 대로 노력하면 성공은 자연스럽게 따라오는 것입니다. 건강 상태가 좋은 것도 나타냅니다." },
+            { id: "XX", name: "Judgement", meaning: "부활, 개선", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTkw/MDAxNzU1MjQ3MzE2Nzgx.LXwVJHY6TEDZHAOGaBT14MAkPS7V_YFE7vBe31OBSPMg.EgtBIvU7dioQzVDeILt0qARpI2cMUXzwRr0h7zcAc0wg.PNG/Judgement.png?type=w966", interpretation: "포기한 꿈, 계속 생각해 왔던 아이디어 등이 아쉬움과 안타까움이 사라지고 다시 부활의 기회를 주는 것입니다. 이번에야 말로 놓치지 않고 단단히 잡고 받아내세요." },
+            { id: "XXI", name: "The World", meaning: "완성, 완전", imageUrl: "https://postfiles.pstatic.net/MjAyNTA4MTVfMTk1/MDAxNzU1MjQ3MzE3NzEx.d2o8mHU3HXmuIHdiGnH3BlR-rKRu1EO3jIryWYW-w7gg.JA_eSKF1GGXQvoH62DvC6ltrfX8bwG4pZsE5yuGf160g.PNG/The_World.png?type=w3840", interpretation: "긴 시간을 들여왔고, 그 결과로 당신은 충분히 만족하는 것입니다. 당신이 원하는 행복이 거기 있고, 당신은 주위 사람들과 함께 그것을 나누고 싶은 것입니다." }
+        ];
+
+        // 화면 전환 함수
+        function showScreen(screenName) {
+            for (const key in screens) {
+                if (screens.hasOwnProperty(key)) {
+                    screens[key].classList.add('hidden');
+                    screens[key].classList.remove('current-screen');
+                    screens[key].classList.remove('fade-in');
+                    screens[key].classList.remove('fade-out');
+                }
+            }
+            screens[screenName].classList.remove('hidden');
+            screens[screenName].classList.add('current-screen');
+            screens[screenName].classList.add('fade-in');
+
+            // 화면 전환 시 flexbox 속성 복원 (Tailwind hidden 클래스가 display:none을 설정하기 때문)
+            if (screenName === 'screen1' || screenName === 'screen4') {
+                screens[screenName].classList.add('flex', 'flex-col');
+            } else if (screenName === 'screen2') {
+                screens[screenName].classList.add('flex', 'flex-col');
+            } else if (screenName === 'screen3') {
+                screens[screenName].classList.add('flex', 'flex-col');
+            }
+        }
+
+        // 카드 섞기 및 생성
+        function shuffleCards() {
+            cardContainer.innerHTML = '';
+            let cardIndexes = Array.from({ length: tarotCards.length }, (_, i) => i);
+            for (let i = cardIndexes.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cardIndexes[i], cardIndexes[j]] = [cardIndexes[j], cardIndexes[i]];
+            }
+
+            cardIndexes.forEach(index => {
+                const flipCard = document.createElement('div');
+                flipCard.className = 'flip-card';
+                flipCard.dataset.cardIndex = index;
+                
+                const flipCardInner = document.createElement('div');
+                flipCardInner.className = 'flip-card-inner';
+
+                const flipCardFront = document.createElement('div');
+                flipCardFront.className = 'flip-card-front';
+
+                const flipCardBack = document.createElement('div');
+                flipCardBack.className = 'flip-card-back';
+
+                flipCardInner.appendChild(flipCardFront);
+                flipCardInner.appendChild(flipCardBack);
+                flipCard.appendChild(flipCardInner);
+
+                // 카드 클릭 이벤트
+                flipCard.onclick = () => selectCard(flipCard, index);
+                
+                cardContainer.appendChild(flipCard);
+            });
+        }
+
+        // 카드 선택 핸들러
+        function selectCard(selectedCardElement, index) {
+            // 다른 카드가 선택되지 않도록 이벤트 리스너 비활성화
+            cardContainer.querySelectorAll('.flip-card').forEach(card => {
+                card.style.pointerEvents = 'none';
+            });
+
+            const flipCardInner = selectedCardElement.querySelector('.flip-card-inner');
+            const flipCardBack = selectedCardElement.querySelector('.flip-card-back');
+            const card = tarotCards[index];
+
+            // 선택된 카드의 뒷면에 결과 카드 이미지 설정
+            flipCardBack.style.backgroundImage = `url('${card.imageUrl}')`;
+            
+            // 카드 뒤집기 애니메이션 실행
+            flipCardInner.classList.add('flipped');
+
+            // 애니메이션이 끝난 후 결과 화면으로 전환
+            setTimeout(() => {
+                // resultBox의 배경 이미지를 선택된 카드로 설정
+                resultBox.style.backgroundImage = `url('${card.imageUrl}')`;
+
+                // 텍스트 내용 업데이트
+                cardResultTitle.textContent = `${card.id}: ${card.name}`;
+                cardResultMeaning.textContent = card.meaning;
+                cardInterpretation.textContent = card.interpretation; // 해석글 추가
+                
+                showScreen('screen3');
+
+                // 결과 카드와 해석 상자에 애니메이션 클래스 추가
+                resultBox.classList.add('float-in-down-animation');
+                cardInterpretationBox.classList.add('float-in-down-animation', 'interpretation-animation');
+
+
+                // 모든 카드의 애니메이션 상태와 이벤트 리스너 초기화
+                cardContainer.querySelectorAll('.flip-card-inner').forEach(inner => {
+                    inner.classList.remove('flipped');
+                });
+                cardContainer.querySelectorAll('.flip-card').forEach(card => {
+                    card.style.pointerEvents = 'auto';
+                });
+            }, 500); // 애니메이션 지속 시간(0.5초)보다 약간 길게 설정
+        }
+
+        // 화면 전환 로직에 애니메이션을 적용
+        function transitionToScreen(nextScreenName) {
+            const currentScreen = document.querySelector('.current-screen');
+            if (currentScreen) {
+                currentScreen.classList.add('fade-out');
+                // 페이드아웃 애니메이션이 끝난 후 다음 화면으로 전환
+                // 0.5초 뒤에 다음 화면으로 전환
+                setTimeout(() => {
+                    // 여기에 화면 전환 전 초기화 로직을 추가
+                    if (nextScreenName === 'screen1') {
+                        resultBox.style.backgroundImage = 'none';
+                        cardResultTitle.textContent = '';
+                        cardResultMeaning.textContent = '';
+                        cardInterpretation.textContent = '';
+                        resultBox.classList.remove('float-in-down-animation');
+                        cardInterpretationBox.classList.remove('float-in-down-animation', 'interpretation-animation');
+                    }
+                    showScreen(nextScreenName);
+                }, 500); // CSS 애니메이션 지속 시간과 동일하게 설정
+            } else {
+                showScreen(nextScreenName);
+            }
+        }
+
+        // 이벤트 리스너
+        startButton.addEventListener('click', () => {
+            shuffleCards();
+            transitionToScreen('screen2');
+        });
+
+        restartButtonFinal.addEventListener('click', () => {
+            transitionToScreen('screen1');
+        });
+
+        // 초기 화면 설정
+        showScreen('screen1');
+    </script>
+</body>
+</html>
